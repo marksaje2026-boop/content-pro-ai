@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111827"><link rel="manifest" href="/manifest.webmanifest">
+<title>Content Pro AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1220;color:#f8fafc;font:16px system-ui,Arial}main{max-width:760px;margin:auto;padding:22px}.hero{padding:24px 18px;border-radius:20px;background:linear-gradient(135deg,#7c3aed,#db2777)}h1{margin:0 0 8px;font-size:30px}.card{background:#172033;border:1px solid #29364d;border-radius:16px;padding:18px;margin-top:16px}label{display:block;font-weight:650;margin:12px 0 6px}input,textarea,select{width:100%;padding:13px;border-radius:10px;border:1px solid #46536a;background:#0e1728;color:white;font:inherit}textarea{min-height:110px;resize:vertical}button{width:100%;border:0;border-radius:12px;padding:15px;background:#a78bfa;color:#160d2b;font-weight:800;font-size:16px;margin-top:16px}button:disabled{opacity:.5}#result{white-space:pre-wrap;line-height:1.55}.hint{color:#b8c4d8;font-size:13px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.tab{width:auto;margin:0;padding:10px 13px;background:#26334b;color:#fff}.tab.active{background:#a78bfa;color:#160d2b}
+</style></head>
+<body><main>
+<div class="hero"><h1>Content Pro AI ✨</h1><div>Idea produk jadi content affiliate yang menarik.</div></div>
+<div class="tabs"><button class="tab active" data-mode="tiktok">TikTok</button><button class="tab" data-mode="threads">Threads</button><button class="tab" data-mode="shopee">Shopee Affiliate</button><button class="tab" data-mode="analysis">Analisis Produk</button></div>
+<section class="card">
+<label>Nama produk</label><input id="product" placeholder="Contoh: mini neck fan">
+<label>Info / kelebihan produk</label><textarea id="details" placeholder="Masukkan harga, fungsi, kelebihan, sasaran pembeli..."></textarea>
+<label>Gaya content</label><select id="style"><option>Santai dan mesra</option><option>Kelakar dan catchy</option><option>Review jujur</option><option>Hard sell</option><option>Soft sell</option></select>
+<div id="imageWrap" hidden><label>Gambar produk (pilihan)</label><input id="photo" type="file" accept="image/*"><p class="hint">Pilih gambar produk untuk AI bantu kenal pasti ciri yang kelihatan.</p></div>
+<button id="go">Jana Content</button><p class="hint" id="status">Pilih platform, isi maklumat produk dan tekan Jana Content.</p>
+</section>
+<section class="card"><h2>Hasil AI</h2><div id="result">Hasil content akan muncul di sini.</div><button id="copy" type="button">Salin hasil</button></section>
+<p class="hint">Nota: Sambungan AI memerlukan OPENAI_API_KEY disimpan sebagai environment variable di Netlify. Jangan letak API key dalam laman web atau GitHub.</p>
+</main>
+<script>
+let mode="tiktok";const tabs=document.querySelectorAll(".tab"),photo=document.getElementById("photo"),imageWrap=document.getElementById("imageWrap");
+tabs.forEach(t=>t.onclick=()=>{tabs.forEach(x=>x.classList.remove("active"));t.classList.add("active");mode=t.dataset.mode;imageWrap.hidden=mode!=="analysis";});
+document.getElementById("go").onclick=async()=>{const btn=document.getElementById("go"),status=document.getElementById("status"),result=document.getElementById("result");btn.disabled=true;status.textContent="Sedang jana...";result.textContent="";
+try{let image_data=null;if(mode==="analysis"&&photo.files[0]){const f=photo.files[0];image_data=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f)})}
+const res=await fetch("/.netlify/functions/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({mode,product:document.getElementById("product").value,details:document.getElementById("details").value,style:document.getElementById("style").value,image_data})});
+const data=await res.json();if(!res.ok)throw new Error(data.error||"Ralat sambungan");result.textContent=data.text||"Tiada hasil diterima.";status.textContent="Siap!";}catch(e){status.textContent="Tak berjaya.";result.textContent=e.message+"\n\nPastikan deploy Netlify dan OPENAI_API_KEY sudah ditetapkan."}finally{btn.disabled=false}};
+document.getElementById("copy").onclick=()=>navigator.clipboard.writeText(document.getElementById("result").textContent);
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js"));
+</script></body></html>

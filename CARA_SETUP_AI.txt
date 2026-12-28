@@ -1,0 +1,12 @@
+CONTENT PRO AI — PANDUAN RINGKAS
+
+1. Muat naik SEMUA kandungan ZIP ini ke repository GitHub (bukan ZIP sebagai satu fail).
+2. Pastikan folder netlify/functions/generate.mjs kekal pada lokasi yang sama.
+3. Sambungkan repository GitHub kepada Netlify dan deploy.
+4. Dalam tetapan environment variables untuk SITE/PROJECT Netlify, tambah:
+   Key: OPENAI_API_KEY
+   Value: API key OpenAI anda
+5. Simpan dan trigger deploy semula.
+
+JANGAN masukkan API key ke index.html, GitHub, atau kongsi dalam chat/screenshot.
+OpenAI API menggunakan bil berasingan daripada langganan ChatGPT.

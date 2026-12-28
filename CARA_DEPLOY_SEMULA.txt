@@ -1,0 +1,11 @@
+CARA UPLOAD KE GITHUB (RINGKAS)
+
+- Extract ZIP ini dahulu supaya nampak fail dan folder di dalamnya.
+- Dalam repository GitHub, pilih Add file > Upload files.
+- Muat naik semua fail dan folder yang telah diextract.
+- Pastikan index.html dan netlify.toml berada di root repository.
+- Pastikan fungsi berada di netlify/functions/generate.mjs.
+- Tekan Commit changes.
+- Kemudian di Netlify import repository ini sebagai project baharu dan deploy.
+
+Jangan padam website Netlify lama sehingga versi baharu berjaya diuji.
